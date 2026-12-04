@@ -105,22 +105,6 @@ window.DAY_ROUTES = [
       {
         "stopIndex": 6,
         "number": 5,
-        "time": "17:00",
-        "title": "숙소에서 잠시 휴식",
-        "optional": false,
-        "alternatives": false,
-        "points": [
-          {
-            "name": "홍콩 더미라 호텔",
-            "lat": 22.3003264,
-            "lng": 114.1722504,
-            "url": "https://www.google.com/maps?cid=9518898726672974216"
-          }
-        ]
-      },
-      {
-        "stopIndex": 7,
-        "number": 6,
         "time": "18:30",
         "title": "팀호완 저녁",
         "optional": false,
@@ -135,8 +119,8 @@ window.DAY_ROUTES = [
         ]
       },
       {
-        "stopIndex": 8,
-        "number": 7,
+        "stopIndex": 7,
+        "number": 6,
         "time": "19:30",
         "title": "스페이스 뮤지엄 · 하버시티",
         "optional": false,
@@ -157,8 +141,8 @@ window.DAY_ROUTES = [
         ]
       },
       {
-        "stopIndex": 9,
-        "number": 8,
+        "stopIndex": 8,
+        "number": 7,
         "time": "20:40",
         "title": "2층 오픈탑 버스 투어 · 템플스트리트 야시장",
         "optional": false,
