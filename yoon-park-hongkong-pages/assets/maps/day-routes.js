@@ -537,8 +537,8 @@ window.DAY_ROUTES = [
       {
         "stopIndex": 7,
         "number": 8,
-        "time": "18:30",
-        "title": "저녁 · 북방관(예약)",
+        "time": "19:00",
+        "title": "저녁 · 북방관 · 예약 완료",
         "optional": false,
         "alternatives": false,
         "points": [
