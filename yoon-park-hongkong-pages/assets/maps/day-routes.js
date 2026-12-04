@@ -3,26 +3,10 @@ window.DAY_ROUTES = [
     "date": "12.17 THU",
     "groups": [
       {
-        "stopIndex": 1,
-        "number": 1,
-        "time": "12:30",
-        "title": "A21 공항버스 탑승",
-        "optional": false,
-        "alternatives": false,
-        "points": [
-          {
-            "name": "홍콩 더미라 호텔",
-            "lat": 22.3003264,
-            "lng": 114.1722504,
-            "url": "https://www.google.com/maps?cid=9518898726672974216"
-          }
-        ]
-      },
-      {
         "stopIndex": 2,
-        "number": 2,
-        "time": "13:30–14:00",
-        "title": "호텔 도착 · 체크인 확인",
+        "number": 1,
+        "time": "13:00",
+        "title": "A21 공항버스로 시내 이동",
         "optional": false,
         "alternatives": false,
         "points": [
@@ -36,49 +20,39 @@ window.DAY_ROUTES = [
       },
       {
         "stopIndex": 3,
-        "number": 3,
-        "time": "14:00",
-        "title": "팀호완에서 점심",
+        "number": 2,
+        "time": "14:30",
+        "title": "호텔 체크인",
         "optional": false,
         "alternatives": false,
         "points": [
           {
-            "name": "팀호완 · K11 Art Mall",
-            "lat": 22.2975261,
-            "lng": 114.17397079999999,
-            "url": "https://www.google.com/maps?cid=3170865645900794913"
+            "name": "홍콩 더미라 호텔",
+            "lat": 22.3003264,
+            "lng": 114.1722504,
+            "url": "https://www.google.com/maps?cid=9518898726672974216"
           }
         ]
       },
       {
         "stopIndex": 4,
-        "number": 4,
+        "number": 3,
         "time": "15:00",
-        "title": "Twist & Buckle 츄러스",
+        "title": "에그타르트 · 츄러스 · 기념품 · 제니베이커리",
         "optional": false,
         "alternatives": false,
         "points": [
+          {
+            "name": "마로우프 앤 퍼프 베이크",
+            "lat": 22.2984081,
+            "lng": 114.1728933,
+            "url": "https://www.google.com/maps?cid=8199736573795570555"
+          },
           {
             "name": "Twist & Buckle",
             "lat": 22.2979041,
             "lng": 114.17530959999999,
             "url": "https://www.google.com/maps?cid=2034962322932345925"
-          }
-        ]
-      },
-      {
-        "stopIndex": 5,
-        "number": 5,
-        "time": "15:30",
-        "title": "제니쿠키 · 기념품 · 에그타르트",
-        "optional": false,
-        "alternatives": false,
-        "points": [
-          {
-            "name": "제니베이커리 침사추이",
-            "lat": 22.2972567,
-            "lng": 114.1726391,
-            "url": "https://www.google.com/maps?cid=3415375282988305722"
           },
           {
             "name": "Elegant Tang Dynasty",
@@ -87,17 +61,17 @@ window.DAY_ROUTES = [
             "url": "https://www.google.com/maps?cid=387107587066082911"
           },
           {
-            "name": "마로우프 앤 퍼프 베이크",
-            "lat": 22.2984081,
-            "lng": 114.1728933,
-            "url": "https://www.google.com/maps?cid=8199736573795570555"
+            "name": "제니베이커리 침사추이",
+            "lat": 22.2972567,
+            "lng": 114.1726391,
+            "url": "https://www.google.com/maps?cid=3415375282988305722"
           }
         ]
       },
       {
-        "stopIndex": 6,
-        "number": 6,
-        "time": "16:30",
+        "stopIndex": 5,
+        "number": 4,
+        "time": "16:00",
         "title": "금붕어 시장부터 레이디스 마켓",
         "optional": false,
         "alternatives": false,
@@ -129,32 +103,64 @@ window.DAY_ROUTES = [
         ]
       },
       {
-        "stopIndex": 7,
-        "number": 7,
-        "time": "18:30",
-        "title": "템플스트리트 야시장과 저녁",
+        "stopIndex": 6,
+        "number": 5,
+        "time": "17:00",
+        "title": "숙소에서 잠시 휴식",
         "optional": false,
         "alternatives": false,
         "points": [
           {
-            "name": "템플스트리트 야시장",
-            "lat": 22.3065185,
-            "lng": 114.1699805,
-            "url": "https://www.google.com/maps?cid=13248819550881067940"
-          },
+            "name": "홍콩 더미라 호텔",
+            "lat": 22.3003264,
+            "lng": 114.1722504,
+            "url": "https://www.google.com/maps?cid=9518898726672974216"
+          }
+        ]
+      },
+      {
+        "stopIndex": 7,
+        "number": 6,
+        "time": "18:30",
+        "title": "팀호완 저녁",
+        "optional": false,
+        "alternatives": false,
+        "points": [
           {
-            "name": "청흥키",
-            "lat": 22.2977968,
-            "lng": 114.1716354,
-            "url": "https://www.google.com/maps?cid=2715098423993390875"
+            "name": "팀호완 · K11 Art Mall",
+            "lat": 22.2975261,
+            "lng": 114.17397079999999,
+            "url": "https://www.google.com/maps?cid=3170865645900794913"
           }
         ]
       },
       {
         "stopIndex": 8,
+        "number": 7,
+        "time": "19:30",
+        "title": "스페이스 뮤지엄 · 하버시티",
+        "optional": false,
+        "alternatives": false,
+        "points": [
+          {
+            "name": "홍콩 스페이스 뮤지엄",
+            "lat": 22.2941686,
+            "lng": 114.1718689,
+            "url": "https://www.google.com/maps/search/?api=1&query=Hong+Kong+Space+Museum"
+          },
+          {
+            "name": "하버시티",
+            "lat": 22.2970015,
+            "lng": 114.1684199,
+            "url": "https://www.google.com/maps/search/?api=1&query=Harbour+City+Tsim+Sha+Tsui"
+          }
+        ]
+      },
+      {
+        "stopIndex": 9,
         "number": 8,
         "time": "20:40",
-        "title": "2층 오픈탑 버스 투어 · 템플 스트리트",
+        "title": "2층 오픈탑 버스 투어 · 템플스트리트 야시장",
         "optional": false,
         "alternatives": false,
         "points": [
@@ -163,22 +169,12 @@ window.DAY_ROUTES = [
             "lat": 22.2956,
             "lng": 114.17172,
             "url": "https://www.google.com/maps/search/?api=1&query=The+Kowloon+Hotel+19-21+Nathan+Rd+Tsim+Sha+Tsui"
-          }
-        ]
-      },
-      {
-        "stopIndex": 9,
-        "number": 9,
-        "time": "22:00",
-        "title": "스타의 거리 야경 · 선택",
-        "optional": true,
-        "alternatives": false,
-        "points": [
+          },
           {
-            "name": "스타의 거리",
-            "lat": 22.2930046,
-            "lng": 114.1741517,
-            "url": "https://www.google.com/maps?cid=11101468419363059150"
+            "name": "템플스트리트 야시장",
+            "lat": 22.3065185,
+            "lng": 114.1699805,
+            "url": "https://www.google.com/maps?cid=13248819550881067940"
           }
         ]
       }
