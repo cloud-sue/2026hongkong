@@ -22,7 +22,7 @@ function selectTraveler(i){const p=travelers[i];if(!p)return;people.querySelecto
 people.addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(b)selectTraveler(Number(b.dataset.person));});
 const tripTabs=[...document.querySelectorAll('[data-trip-tab]')];
 const tabKeys=tripTabs.map(b=>b.dataset.tripTab);
-const hashToTab={'#settlement':'settlement','#trip-tab-settlement':'settlement','#family':'family','#trip-tab-family':'family','#trip-tab-flights':'flights','#trip-tab-stays':'stays','#itinerary':'schedule','#moments':'places','#places':'places','#trip-tab-places':'places','#travel-note':'schedule','#schedule':'schedule','#pledge':'pledge','#flights':'flights','#stays':'stays'};
+const hashToTab={'#settlement':'settlement','#trip-tab-settlement':'settlement','#family':'family','#trip-tab-family':'family','#trip-tab-flights':'flights','#trip-tab-stays':'stays','#itinerary':'schedule','#moments':'places','#places':'places','#trip-tab-places':'places','#travel-note':'schedule','#schedule':'schedule','#pledge':'pledge','#flights':'flights','#stays':'stays','#local':'local','#trip-tab-local':'local'};
 function activateTripTab(key,focus=false){if(!tabKeys.includes(key))key='schedule';tripTabs.forEach(b=>{const selected=b.dataset.tripTab===key;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;document.querySelector(`#trip-${b.dataset.tripTab}`).hidden=!selected;});if(focus)tripTabs.find(b=>b.dataset.tripTab===key).focus();}
 const tabBar=document.querySelector('.trip-tabs');
 tabBar.addEventListener('click',e=>{const b=e.target.closest('[data-trip-tab]');if(!b)return;const key=b.dataset.tripTab;activateTripTab(key);history.replaceState(null,'',key==='schedule'?'#itinerary':`#${key}`);});

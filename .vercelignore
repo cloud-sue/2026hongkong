@@ -1,0 +1,10 @@
+# Keep private and duplicate files out of Vercel deploys
+.DS_Store
+.claude
+assets/vouchers
+assets/characters
+yoon-park-hongkong-pages
+hongkong초안.html
+.env*
+.vercel
+node_modules
