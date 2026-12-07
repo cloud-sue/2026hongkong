@@ -1,10 +1,8 @@
-/* 현지 정산: 여행 중 쓴 돈을 가족 비밀번호로 저장하고 사람별 정산을 계산한다. */
+/* 현지 정산: 여행 중 쓴 돈을 저장하고 사람별 정산을 계산한다. 사이트 로그인 쿠키로 보호된다. */
 (() => {
   const root = document.querySelector('#local-settle');
   if (!root) return;
   const API = '/api/expenses';
-  const LIVE_URL = 'https://hongkong-family-trip-neon.vercel.app/hong-kong-family.html#local';
-  const KEY = 'hk-family-local-code';
   const DAYS = [['2026-12-17', '12.17 목 · 1일차'], ['2026-12-18', '12.18 금 · 2일차'], ['2026-12-19', '12.19 토 · 3일차'], ['2026-12-20', '12.20 일 · 4일차']];
   const CURRENCY = { HKD: 'HK$', MOP: 'MOP', KRW: '원' };
   const METHOD = { card: '💳 카드', cash: '💵 현금' };
@@ -12,20 +10,12 @@
   const won = n => `${Math.round(n).toLocaleString('ko-KR')}원`;
   const money = (amount, currency) => currency === 'KRW' ? won(amount) : `${CURRENCY[currency]} ${Number(amount).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
   const $ = sel => root.querySelector(sel);
-  let code = '';
   let state = null;
-
-  try { code = localStorage.getItem(KEY) || ''; } catch {}
-
-  if (/github\.io$/.test(location.hostname)) {
-    root.innerHTML = `<p class="ls-note">현지 정산 입력은 Vercel 주소에서만 저장돼요.<br><a href="${LIVE_URL}">현지 정산 열기 ↗</a></p>`;
-    return;
-  }
 
   async function call(method, { body, query = '' } = {}) {
     const res = await fetch(API + query, {
       method,
-      headers: { 'x-family-code': code, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      headers: body ? { 'Content-Type': 'application/json' } : {},
       body: body ? JSON.stringify(body) : undefined,
       cache: 'no-store'
     });
@@ -35,24 +25,21 @@
     return data;
   }
 
-  function showLock(message = '') {
-    $('.ls-lock').hidden = false;
+  function showStatus(message) {
     $('.ls-app').hidden = true;
-    $('.ls-lock-msg').textContent = message;
+    $('.ls-status').hidden = false;
+    $('.ls-status').textContent = message;
   }
 
-  async function unlock(remember) {
-    $('.ls-lock-msg').textContent = '확인하는 중…';
+  async function load() {
     try {
       state = await call('GET');
-      if (remember) { try { localStorage.setItem(KEY, code); } catch {} }
-      $('.ls-lock').hidden = true;
+      $('.ls-status').hidden = true;
       $('.ls-app').hidden = false;
       buildForm();
       render();
     } catch (error) {
-      if (error.status === 401) { try { localStorage.removeItem(KEY); } catch {} }
-      showLock(error.message);
+      showStatus(error.status === 401 ? '로그인이 풀렸어요. 페이지를 새로고침해서 다시 들어와 주세요.' : error.message);
     }
   }
 
@@ -138,12 +125,6 @@
     $('.ls-transfers').innerHTML = moves.length ? `<ul>${moves.map(t => `<li><b>${esc(t.from)}</b> → <b>${esc(t.to)}</b> <span>${won(t.amount)}</span></li>`).join('')}</ul>` : '<p class="ls-empty">지금은 주고받을 돈이 없어요.</p>';
   }
 
-  $('.ls-lock').addEventListener('submit', e => {
-    e.preventDefault();
-    code = e.target.code.value.trim();
-    if (code) unlock(e.target.remember.checked);
-  });
-
   $('.ls-form').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target;
@@ -162,7 +143,7 @@
       preview();
       render();
     } catch (error) {
-      if (error.status === 401) return showLock(error.message);
+      if (error.status === 401) return showStatus('로그인이 풀렸어요. 페이지를 새로고침해서 다시 들어와 주세요.');
       $('.ls-form-msg').textContent = error.message;
     } finally { btn.disabled = false; }
   });
@@ -183,18 +164,13 @@
       state = await call('DELETE', { query: `?id=${encodeURIComponent(item.id)}` });
       render();
     } catch (error) {
-      if (error.status === 401) return showLock(error.message);
+      if (error.status === 401) return showStatus('로그인이 풀렸어요. 페이지를 새로고침해서 다시 들어와 주세요.');
       alert(error.message);
       del.disabled = false;
     }
   });
 
-  $('.ls-refresh').addEventListener('click', () => unlock(false));
-  $('.ls-logout').addEventListener('click', () => {
-    code = '';
-    try { localStorage.removeItem(KEY); } catch {}
-    showLock('잠갔어요.');
-  });
+  $('.ls-refresh').addEventListener('click', load);
 
-  if (code) unlock(false); else showLock();
+  load();
 })();

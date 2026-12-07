@@ -1,5 +1,5 @@
 // On-site expenses for the family trip, kept in one private Vercel Blob JSON file.
-// Every request needs the family passcode (FAMILY_PASSCODE env var) in the x-family-code header.
+// Requests must carry the site login cookie set by middleware.js.
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 
@@ -11,13 +11,14 @@ const RATE_DATE = '2026-12-07';
 const METHODS = ['card', 'cash'];
 const DATE_RE = /^2026-12-(1[6-9]|2[01])$/;
 
-const digest = value => createHash('sha256').update(String(value)).digest();
-
-function passcodeOk(req) {
-  const expected = process.env.FAMILY_PASSCODE;
-  const given = req.headers['x-family-code'];
-  if (!expected || typeof given !== 'string' || !given) return false;
-  return timingSafeEqual(digest(given), digest(expected));
+// The site middleware already blocks visitors without the login cookie; check it here too.
+function signedIn(req) {
+  const password = process.env.FAMILY_PASSCODE;
+  if (!password) return false;
+  const expected = createHash('sha256').update(`hk-family-site:${password}`).digest('hex');
+  const cookie = String(req.headers.cookie || '').split(/;\s*/).find(p => p.startsWith('hk_site='));
+  const given = cookie ? cookie.slice('hk_site='.length) : '';
+  return given.length === expected.length && timingSafeEqual(Buffer.from(given), Buffer.from(expected));
 }
 
 async function readDoc() {
@@ -83,11 +84,7 @@ const send = (res, status, payload) => {
 };
 
 export default async function handler(req, res) {
-  if (!process.env.FAMILY_PASSCODE) return send(res, 503, { error: '가족 비밀번호가 아직 설정되지 않았어요.' });
-  if (!passcodeOk(req)) {
-    await new Promise(r => setTimeout(r, 600));
-    return send(res, 401, { error: '비밀번호가 맞지 않아요.' });
-  }
+  if (!signedIn(req)) return send(res, 401, { error: '다시 로그인해 주세요.' });
   const meta = { members: MEMBERS, rates: RATES, rateDate: RATE_DATE };
   try {
     if (req.method === 'GET') {
