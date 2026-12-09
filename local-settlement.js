@@ -10,6 +10,7 @@
   const won = n => `${Math.round(n).toLocaleString('ko-KR')}원`;
   const money = (amount, currency) => currency === 'KRW' ? won(amount) : `${CURRENCY[currency]} ${Number(amount).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
   const $ = sel => root.querySelector(sel);
+  const DEFAULT_PAYER = '박수현';
   let state = null;
 
   async function call(method, { body, query = '' } = {}) {
@@ -54,17 +55,31 @@
     f.dataset.ready = '1';
     f.date.innerHTML = DAYS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
     f.date.value = today();
-    f.payer.innerHTML = '<option value="">선택</option>' + state.members.map(m => `<option>${esc(m)}</option>`).join('');
+    f.payer.innerHTML = state.members.map(m => `<option>${esc(m)}</option>`).join('');
+    f.payer.value = DEFAULT_PAYER;
     $('.ls-people').innerHTML = state.members.map(m => `<label><input type="checkbox" name="participants" value="${esc(m)}" checked> ${esc(m)}</label>`).join('');
-    $('.ls-rate').textContent = `환율 ${state.rateDate} 기준 · 1 HK$ ≈ ${state.rates.HKD}원 · 1 MOP ≈ ${state.rates.MOP}원`;
     f.addEventListener('input', preview);
     preview();
   }
 
+  function dayRate(day, currency) {
+    if (currency === 'KRW') return 1;
+    return state.dayRates?.[day]?.[currency] || 0;
+  }
+
+  function rateLine(day) {
+    const r = state.dayRates?.[day];
+    const label = (DAYS.find(([v]) => v === day) || [day, day])[1].split(' · ')[0];
+    if (!r) return '';
+    const note = { live: '오늘 환율', ecb: '그날 유럽중앙은행 기준 환율', forecast: '아직 오지 않은 날이라 지금 환율로 계산, 그날이 되면 그날 환율로 바뀌어요', fallback: '환율을 불러오지 못해 임시 환율' }[r.source] || '';
+    return `${label} 환율 · 1 HK$ ≈ ${r.HKD}원 · 1 MOP ≈ ${r.MOP}원 (${note})`;
+  }
+
   function preview() {
     const f = $('.ls-form');
+    $('.ls-rate').textContent = rateLine(f.date.value);
     const amount = Number(f.amount.value);
-    const rate = state.rates[f.currency.value] || 0;
+    const rate = dayRate(f.date.value, f.currency.value);
     const count = f.querySelectorAll('[name=participants]:checked').length;
     $('.ls-preview').textContent = amount > 0 ? `≈ ${won(amount * rate)}${count ? ` · 1인 약 ${won(amount * rate / count)}` : ''}` : '';
   }
@@ -113,7 +128,7 @@
         <li class="ls-item">
           <div class="ls-item-main"><b>${esc(e.title)}</b><span class="ls-method ${e.method}">${METHOD[e.method]}</span>
             <small>결제 ${esc(e.payer)} · ${e.participants.length === state.members.length ? '8명 모두' : esc(e.participants.join(', '))}${e.memo ? ` · ${esc(e.memo)}` : ''}</small></div>
-          <div class="ls-item-amount"><b>${money(e.amount, e.currency)}</b>${e.currency === 'KRW' ? '' : `<small>≈ ${won(e.krw)}</small>`}</div>
+          <div class="ls-item-amount"><b>${money(e.amount, e.currency)}</b>${e.currency === 'KRW' ? '' : `<small>≈ ${won(e.krw)}</small><small>그날 환율 1 ${CURRENCY[e.currency]} = ${e.rate}원</small>`}</div>
           <button type="button" class="ls-delete" data-id="${esc(e.id)}" aria-label="${esc(e.title)} 삭제">삭제</button>
         </li>`).join('')}</ul>`;
     }).join('') : '<p class="ls-empty">아직 적은 지출이 없어요. 위에서 첫 지출을 추가해 보세요.</p>';

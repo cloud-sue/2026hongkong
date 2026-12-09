@@ -5,7 +5,7 @@ import { next } from '@vercel/functions';
 export const config = { matcher: ['/((?!assets/share/).*)'] };
 
 const COOKIE = 'hk_site';
-const SITE_URL = 'https://hongkong-family-trip-neon.vercel.app';
+const SITE_URL = 'https://2026hongkong.vercel.app';
 
 async function siteToken(password) {
   const data = new TextEncoder().encode(`hk-family-site:${password}`);
